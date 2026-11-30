@@ -98,7 +98,10 @@ import Base from '../layouts/Base.astro';
 
    <footer class="foot">
       <span>Not affiliated with Discord.</span>
-      <a href="https://github.com/sunbird-tools/sunbird">sunbird-tools/sunbird</a>
+      <span class="links">
+         <a href="https://discord.gg/HuJbSbZctZ">Discord</a>
+         <a href="https://github.com/sunbird-tools/sunbird">sunbird-tools/sunbird</a>
+      </span>
    </footer>
 </Base>
 
@@ -214,6 +217,11 @@ import Base from '../layouts/Base.astro';
    border-top: 1px solid var(--border);
    font-size: 13px;
    color: var(--muted);
+
+   & .links {
+      display: flex;
+      gap: 16px;
+   }
 
    & a {
       color: var(--muted);
