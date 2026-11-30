@@ -2,14 +2,13 @@
 import { getCollection } from 'astro:content';
 
 const plugins = await getCollection('plugins');
-const defaultSelected = plugins.filter(({ data }) => data.name !== 'example').length;
 ---
 
 <section class="group">
    <div class="group-head">
       <h2>Plugins</h2>
       <div class="plugin-controls" id="plugin-controls">
-         <span class="count" id="plugin-count"> {defaultSelected} of {plugins.length} </span>
+         <span class="count" id="plugin-count"> 0 of {plugins.length} </span>
          <button type="button" class="text-btn" id="plugins-all">All</button>
          <button type="button" class="text-btn" id="plugins-none">None</button>
       </div>
@@ -31,7 +30,7 @@ const defaultSelected = plugins.filter(({ data }) => data.name !== 'example').le
          <div class="plugin-grid" id="jsp-bundled">
             {plugins.map(({ data: plugin }) => (
                   <label class="plugin-item">
-                     <input type="checkbox" value={plugin.name} checked />
+                     <input type="checkbox" value={plugin.name} />
                      <span class="plugin-copy">
                         <span class="plugin-name">{plugin.name}</span>
                         <span class="plugin-desc">{plugin.description}</span>
