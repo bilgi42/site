@@ -53,7 +53,7 @@ export const ABIS = [
       name: 'arm64',
       split: 'config.arm64_v8a',
       libraries: {
-         'libplm.so': '/plugins/libphoenix-arm64.so',
+         'libplm.so': '/plugins/libphoenix-android-arm64.so',
          'libshadowhook_nothing.so': '/plugins/libshadowhook_nothing-arm64.so',
       },
    },
@@ -61,7 +61,7 @@ export const ABIS = [
       name: 'armv7',
       split: 'config.armeabi_v7a',
       libraries: {
-         'libplm.so': '/plugins/libphoenix-armv7.so',
+         'libplm.so': '/plugins/libphoenix-android-armv7.so',
          'libshadowhook_nothing.so': '/plugins/libshadowhook_nothing-armv7.so',
       },
    },
