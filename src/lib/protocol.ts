@@ -3,9 +3,10 @@ export interface Library {
    bytes: Uint8Array;
 }
 
+/** `source` is a script, or the bytes of a wasm component. */
 export interface PluginSource {
    name: string;
-   source: string;
+   source: string | Uint8Array;
 }
 
 export interface FridaScript {

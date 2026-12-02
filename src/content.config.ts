@@ -17,6 +17,7 @@ const plugins = defineCollection({
       name: z.string(),
       description: z.string(),
       warning: z.string().optional(),
+      format: z.literal('wasm').optional(),
    }),
 });
 

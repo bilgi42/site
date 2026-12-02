@@ -1,6 +1,6 @@
 import { ABIS, DENSITIES, FRIDA, PACKAGE, SIDE_LABEL, type Abi, type Density } from './discord';
 import { byId } from './dom';
-import { fetchOk } from './download';
+import { fetchBytes, fetchOk } from './download';
 import { Step, log, megabytes } from './progress';
 import type { Frida, FridaScript, PluginSource } from './protocol';
 
@@ -63,11 +63,14 @@ export async function readPlugins(): Promise<PluginSource[] | null> {
 
    const picked = [
       ...document.querySelectorAll<HTMLInputElement>('#jsp-bundled input:checked'),
-   ].map((input) => input.value);
-   const plugins = await Promise.all(
-      picked.map(async (name) => ({
+   ];
+   const plugins: PluginSource[] = await Promise.all(
+      picked.map(async ({ value: name, dataset }) => ({
          name,
-         source: await (await fetchOk(`/plugins/${name}.js`)).text(),
+         source:
+            dataset.format === 'wasm'
+               ? await fetchBytes(`/plugins/${name}.wasm`)
+               : await (await fetchOk(`/plugins/${name}.js`)).text(),
       })),
    );
 

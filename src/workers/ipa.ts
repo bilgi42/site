@@ -14,7 +14,10 @@ scope.onmessage = async ({ data: request }) => {
 
    try {
       build.setLoader(request.loader);
-      for (const { name, source } of request.plugins) build.addPlugin(name, source);
+      for (const { name, source } of request.plugins) {
+         if (typeof source === 'string') build.addPlugin(name, source);
+         else build.addWasmPlugin(name, source);
+      }
       scope.postMessage({ kind: 'ipa', ipa: build.patch(request.ipa) });
    } catch (error) {
       scope.postMessage({
