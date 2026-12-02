@@ -99,20 +99,20 @@ export const MIRRORED: Readonly<Record<string, string>> = {
       '221fd57cd4157bd6aff39f9977c8127729c4d6169ddb2de3535e9c154f786e40',
    'desktop/2233/macos-arm64.zip':
       '069c63e381bb41a253946812949b8d7fae09e43be3f866466cfbd9db53d43f68',
-   'desktop/gbd95647/linux-x64.AppImage':
-      '8c4cb5773e34e8d5c5116d8e821ccc51e6c1978636704f2143600636142b059c',
+   'desktop/gef01fa9/linux-x64.AppImage':
+      '7e7680a32883220320924fa1b086624b41de2303f8e218d21f86723fc916d359',
    'desktop/gb71ec80/linux-arm64.AppImage':
       'c962cbddc1904f73245cb2223621b4421e281ad68d571da93a69e63debea225e',
-   'desktop/g5557ec4/windows-x64-setup.exe':
-      'ebc2e2960a53f7d33b62fc48ef7faec3507152701d824ac794aadffe109bcc2d',
+   'desktop/gef01fa9/windows-x64-setup.exe':
+      '8765fe3c1d44fa799063a2567d0f2209de42be78e48563ac92ed56d8b47ee62b',
 };
 
 /** The decrypted IPA the iOS patcher was checked against. */
 export const IOS_IPA = { version: '357.0', path: 'ios/discord-357.0-124398.ipa' } as const;
 
 export const DESKTOP = [
-   { os: 'windows', name: 'Windows x64', path: 'desktop/g5557ec4/windows-x64-setup.exe' },
-   { os: 'linux', name: 'Linux x64', path: 'desktop/gbd95647/linux-x64.AppImage' },
+   { os: 'windows', name: 'Windows x64', path: 'desktop/gef01fa9/windows-x64-setup.exe' },
+   { os: 'linux', name: 'Linux x64', path: 'desktop/gef01fa9/linux-x64.AppImage' },
    { os: 'linux', name: 'Linux arm64', path: 'desktop/gb71ec80/linux-arm64.AppImage' },
    { os: 'macos', name: 'macOS arm64', path: 'desktop/2233/macos-arm64.zip' },
 ] as const;
