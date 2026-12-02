@@ -198,8 +198,12 @@ const contributors = defineCollection({
 
       return Promise.all(
          [...people].map(async ([login, person]) => {
-            const user = User.parse(await github(`users/${login}`));
-            return { id: login, data: { ...person, name: user.name ?? login } };
+            // Commits keep the login of an account that was since deleted or suspended, whose
+            // profile 404s.
+            const user = await github(`users/${login}`)
+               .then((body) => User.parse(body))
+               .catch(() => null);
+            return { id: login, data: { ...person, name: user?.name ?? login } };
          }),
       );
    }),
