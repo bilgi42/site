@@ -61,9 +61,7 @@ const readFiles = (input: HTMLInputElement) =>
 export async function readPlugins(): Promise<PluginSource[] | null> {
    if (!byId('runtime', HTMLInputElement).checked) return null;
 
-   const picked = [
-      ...document.querySelectorAll<HTMLInputElement>('#jsp-bundled input:checked'),
-   ];
+   const picked = [...document.querySelectorAll<HTMLInputElement>('#jsp-bundled input:checked')];
    const plugins: PluginSource[] = await Promise.all(
       picked.map(async ({ value: name, dataset }) => ({
          name,
