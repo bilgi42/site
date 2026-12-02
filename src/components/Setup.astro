@@ -146,14 +146,39 @@ interface TrackerIndex {
    latest?: { alpha?: number };
 }
 
+interface Builds {
+   android?: { versionCode?: number };
+}
+
+const versions = byId('ver', HTMLSelectElement);
+const listed = (code: number) => [...versions.options].find(({ value }) => Number(value) === code);
+
+/** Labels `code`, adding it in newest-first order if it isn't listed yet. */
+function offer(code: number, label: string): HTMLOptionElement {
+   const option = listed(code) ?? new Option('', String(code));
+   option.text = `${code} (${label})`;
+   if (!option.parentElement) {
+      const older = [...versions.options].find(({ value }) => Number(value) < code) ?? null;
+      versions.add(option, older);
+   }
+   return option;
+}
+
+// The build an owner approved into sunbird's web/discord.json is what the app offers as its
+// Discord update right after install, so start there instead of on a build it would replace.
+fetch('https://update.sunbird.tools/discord.json')
+   .then((response) => response.json() as Promise<Builds>)
+   .then(({ android }) => {
+      const code = android?.versionCode;
+      if (code && !VERIFIED.includes(code)) offer(code, 'verified').selected = true;
+   })
+   .catch(() => {});
+
 fetch(`${TRACKER}/tracker/index`)
    .then((response) => response.json() as Promise<TrackerIndex>)
    .then(({ latest }) => {
       const alpha = latest?.alpha;
-      if (!alpha || VERIFIED.includes(alpha)) return;
-      const versions = byId('ver', HTMLSelectElement);
-      const older = [...versions.options].find((option) => Number(option.value) < alpha) ?? null;
-      versions.add(new Option(`${alpha} (alpha, untested)`, String(alpha)), older);
+      if (alpha && !listed(alpha)) offer(alpha, 'alpha, untested');
    })
    .catch(() => {});
 </script>
