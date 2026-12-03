@@ -7,6 +7,9 @@ interface Props {
 
 const { os } = Astro.props;
 const ASSETS = 'https://assets.sunbird.tools/plugins';
+// Google Safe Browsing flagged this site for serving the unsigned Windows
+// launchers, so GitHub's releases serve them until they are signed.
+const RELEASES = 'https://github.com/sunbird-tools/sunbird/releases/latest/download';
 const LINUX_CMD = `curl -fsSL ${ASSETS}/sunbird-linux.sh | sh`;
 const MACOS_CMD = `curl -fsSL ${ASSETS}/sunbird-macos.sh | sh`;
 const builds = DESKTOP.filter((build) => build.os === os);
@@ -54,15 +57,13 @@ const mirrorHost = new URL(MIRROR).host;
             <h3>Sunbird</h3>
             <a
                class="button dl"
-               href={`${ASSETS}/sunbird-windows-x86_64.exe`}
-               download="SunbirdSetup.exe"
+               href={`${RELEASES}/sunbird-windows-x86_64.exe`}
             >
                Download for Windows x64
             </a>{' '}
             <a
                class="button dl"
-               href={`${ASSETS}/sunbird-windows-aarch64.exe`}
-               download="SunbirdSetup.exe"
+               href={`${RELEASES}/sunbird-windows-aarch64.exe`}
             >
                Download for Windows arm64
             </a>
