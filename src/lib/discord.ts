@@ -97,8 +97,10 @@ export const MIRRORED: Readonly<Record<string, string>> = {
       '509ccd11e8096ea8b8f9016c424e36f8b47e2614b4a7e9eb11f186af00b9a42e',
    'ios/discord-358.0-125070.ipa':
       '3dc2d33a680757bc30d83033e97cc63b828155b755d892bf9a209b7e441a2cf8',
-   'desktop/gef01fa9/macos-arm64.zip':
-      '0f68eea193418247920dd8822907584a26fc67c3bcb0f868e5bc1957e6888870',
+   'desktop/gd033504/macos-arm64.zip':
+      '0636d39d28746941e7a8f92e931888370d81e48a426f02cb155fe2bcba79ffee',
+   'desktop/gd033504/macos-x64.zip':
+      'fb9a8a9e15865905d78ae88c422158e76a853c5fd6a48366af86dca95fcbf936',
    'desktop/gef01fa9/linux-x64.AppImage':
       '7e7680a32883220320924fa1b086624b41de2303f8e218d21f86723fc916d359',
    'desktop/gb71ec80/linux-arm64.AppImage':
@@ -114,7 +116,8 @@ export const DESKTOP = [
    { os: 'windows', name: 'Windows x64', path: 'desktop/gef01fa9/windows-x64-setup.exe' },
    { os: 'linux', name: 'Linux x64', path: 'desktop/gef01fa9/linux-x64.AppImage' },
    { os: 'linux', name: 'Linux arm64', path: 'desktop/gb71ec80/linux-arm64.AppImage' },
-   { os: 'macos', name: 'macOS arm64', path: 'desktop/gef01fa9/macos-arm64.zip' },
+   { os: 'macos', name: 'macOS arm64', path: 'desktop/gd033504/macos-arm64.zip' },
+   { os: 'macos', name: 'macOS Intel', path: 'desktop/gd033504/macos-x64.zip' },
 ] as const;
 
 export const PACKAGE = 'com.discord';
