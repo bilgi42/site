@@ -95,8 +95,8 @@ export const MIRRORED: Readonly<Record<string, string>> = {
       'b74de9651c5170ddccc91401c2b1382bf168812568f89a0ff6dfa23b90491d32',
    'android/357200/config.xxhdpi.apk':
       '509ccd11e8096ea8b8f9016c424e36f8b47e2614b4a7e9eb11f186af00b9a42e',
-   'ios/discord-357.0-124398.ipa':
-      '221fd57cd4157bd6aff39f9977c8127729c4d6169ddb2de3535e9c154f786e40',
+   'ios/discord-358.0-125070.ipa':
+      '3dc2d33a680757bc30d83033e97cc63b828155b755d892bf9a209b7e441a2cf8',
    'desktop/gef01fa9/macos-arm64.zip':
       '0f68eea193418247920dd8822907584a26fc67c3bcb0f868e5bc1957e6888870',
    'desktop/gef01fa9/linux-x64.AppImage':
@@ -108,7 +108,7 @@ export const MIRRORED: Readonly<Record<string, string>> = {
 };
 
 /** The decrypted IPA the iOS patcher was checked against. */
-export const IOS_IPA = { version: '357.0', path: 'ios/discord-357.0-124398.ipa' } as const;
+export const IOS_IPA = { version: '358.0', path: 'ios/discord-358.0-125070.ipa' } as const;
 
 export const DESKTOP = [
    { os: 'windows', name: 'Windows x64', path: 'desktop/gef01fa9/windows-x64-setup.exe' },
