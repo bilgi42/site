@@ -62,14 +62,24 @@ export async function readPlugins(): Promise<PluginSource[] | null> {
    if (!byId('runtime', HTMLInputElement).checked) return null;
 
    const picked = [...document.querySelectorAll<HTMLInputElement>('#jsp-bundled input:checked')];
+   // A tab opened before a deploy still lists the old formats, so ask the live index and
+   // revalidate the files against the same deploy.
+   const fresh: RequestInit = { cache: 'no-cache' };
+   const index: { name: string; format?: string }[] = await (
+      await fetchOk('/plugins/index.json', fresh)
+   ).json();
+   const formats = new Map(index.map(({ name, format }) => [name, format]));
    const plugins: PluginSource[] = await Promise.all(
-      picked.map(async ({ value: name, dataset }) => ({
-         name,
-         source:
-            dataset.format === 'wasm'
-               ? await fetchBytes(`/plugins/${name}.wasm`)
-               : await (await fetchOk(`/plugins/${name}.js`)).text(),
-      })),
+      picked.map(async ({ value: name }) => {
+         if (!formats.has(name)) throw new Error(`${name} is no longer offered, reload the page`);
+         return {
+            name,
+            source:
+               formats.get(name) === 'wasm'
+                  ? await fetchBytes(`/plugins/${name}.wasm`, fresh)
+                  : await (await fetchOk(`/plugins/${name}.js`, fresh)).text(),
+         };
+      }),
    );
 
    for (const { file, text } of await readFiles(byId('jsp-files', HTMLInputElement))) {

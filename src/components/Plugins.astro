@@ -30,7 +30,7 @@ const plugins = await getCollection('plugins');
          <div class="plugin-grid" id="jsp-bundled">
             {plugins.map(({ data: plugin }) => (
                   <label class="plugin-item">
-                     <input type="checkbox" value={plugin.name} data-format={plugin.format} />
+                     <input type="checkbox" value={plugin.name} />
                      <span class="plugin-copy">
                         <span class="plugin-name">{plugin.name}</span>
                         <span class="plugin-desc">{plugin.description}</span>

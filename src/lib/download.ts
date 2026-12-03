@@ -12,14 +12,14 @@ export const PROXY = (new URLSearchParams(location.search).get('proxy') ?? DEFAU
 export const trackerUrl = (code: number, split: string) =>
    `${TRACKER}/tracker/download/${code}/${split}`;
 
-export async function fetchOk(url: string): Promise<Response> {
-   const response = await fetch(url);
+export async function fetchOk(url: string, init?: RequestInit): Promise<Response> {
+   const response = await fetch(url, init);
    if (!response.ok) throw new Error(`${url}: HTTP ${response.status}`);
    return response;
 }
 
-export const fetchBytes = async (url: string) =>
-   new Uint8Array(await (await fetchOk(url)).arrayBuffer());
+export const fetchBytes = async (url: string, init?: RequestInit) =>
+   new Uint8Array(await (await fetchOk(url, init)).arrayBuffer());
 
 /** Reads into one buffer sized by Content-Length, so a 170 MB split is not copied again. */
 async function read(response: Response, step: Step): Promise<Uint8Array<ArrayBuffer>> {
