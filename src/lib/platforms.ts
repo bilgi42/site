@@ -53,7 +53,7 @@ export const PLATFORMS: readonly PlatformInfo[] = [
       icon: 'windows',
       arches: [
          ['x86_64', 'ready'],
-         ['arm64', 'planned'],
+         ['arm64', 'ready'],
       ],
    },
    {
@@ -63,7 +63,7 @@ export const PLATFORMS: readonly PlatformInfo[] = [
       icon: 'linux',
       arches: [
          ['x86_64', 'ready'],
-         ['arm64', 'planned'],
+         ['arm64', 'ready'],
       ],
    },
    {
@@ -73,7 +73,7 @@ export const PLATFORMS: readonly PlatformInfo[] = [
       icon: 'apple',
       arches: [
          ['arm64', 'ready'],
-         ['x86_64', 'planned'],
+         ['x86_64', 'ready'],
       ],
    },
 ];

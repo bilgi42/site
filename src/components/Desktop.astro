@@ -27,7 +27,6 @@ const mirrorHost = new URL(MIRROR).host;
          <b>The plugin runtime is experimental.</b>{' '}It hooks into Discord's internals, so a
          Discord build it hasn't seen yet can crash on startup or break features.
          {os !== 'macos' && ' If Discord crashes or misbehaves with Sunbird, use access gate only below.'}
-         {os === 'macos' && ' On macOS it needs Apple silicon.'}
       </p>
 
       {builds.length > 0 && (
@@ -58,7 +57,14 @@ const mirrorHost = new URL(MIRROR).host;
                href={`${ASSETS}/sunbird-windows-x86_64.exe`}
                download="SunbirdSetup.exe"
             >
-               Download for Windows
+               Download for Windows x64
+            </a>{' '}
+            <a
+               class="button dl"
+               href={`${ASSETS}/sunbird-windows-aarch64.exe`}
+               download="SunbirdSetup.exe"
+            >
+               Download for Windows arm64
             </a>
             <p class="note">
                Run it once. It installs to <code>%LOCALAPPDATA%\Sunbird</code> and adds a Sunbird
