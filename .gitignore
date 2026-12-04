@@ -24,6 +24,7 @@
 !scripts/*.nu
 !src/
 !src/*.ts
+!src/llm.txt
 !src/components/
 !src/components/*.astro
 !src/layouts/
@@ -32,6 +33,7 @@
 !src/lib/*.ts
 !src/pages/
 !src/pages/*.astro
+!src/pages/*.ts
 !src/scripts/
 !src/scripts/*.ts
 !src/styles/
