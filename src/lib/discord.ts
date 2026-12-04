@@ -101,21 +101,28 @@ export const MIRRORED: Readonly<Record<string, string>> = {
       '0636d39d28746941e7a8f92e931888370d81e48a426f02cb155fe2bcba79ffee',
    'desktop/gd033504/macos-x64.zip':
       'fb9a8a9e15865905d78ae88c422158e76a853c5fd6a48366af86dca95fcbf936',
-   'desktop/gef01fa9/linux-x64.AppImage':
-      '7e7680a32883220320924fa1b086624b41de2303f8e218d21f86723fc916d359',
-   'desktop/gb71ec80/linux-arm64.AppImage':
-      'c962cbddc1904f73245cb2223621b4421e281ad68d571da93a69e63debea225e',
-   'desktop/gef01fa9/windows-x64-setup.exe':
-      '8765fe3c1d44fa799063a2567d0f2209de42be78e48563ac92ed56d8b47ee62b',
+   'desktop/gd033504/discord-phoenix-linux-x64.AppImage':
+      '340a8c0c2cb2914dbae7f2f2448ae5851bc569dac61bee999da9358e11bf7724',
+   'desktop/gd033504/discord-phoenix-linux-arm64.AppImage':
+      'fe7e3d0b7ff849b092bcc65237c736cf421796aa61cea661df5037c7caf90de1',
+   'desktop/gd033504/windows-x64-setup.exe':
+      '99ad256dff7a22e513b7c015e840338e3dae870741c6db2848259089462528f8',
+   'desktop/gd033504/windows-arm64-setup.exe':
+      '5d3b99fcd3e15a4847772c488fad6fc2917ca8d9dbe12afa30413d30f33971c4',
 };
 
 /** The decrypted IPA the iOS patcher was checked against. */
 export const IOS_IPA = { version: '358.0', path: 'ios/discord-358.0-125070.ipa' } as const;
 
 export const DESKTOP = [
-   { os: 'windows', name: 'Windows x64', path: 'desktop/gef01fa9/windows-x64-setup.exe' },
-   { os: 'linux', name: 'Linux x64', path: 'desktop/gef01fa9/linux-x64.AppImage' },
-   { os: 'linux', name: 'Linux arm64', path: 'desktop/gb71ec80/linux-arm64.AppImage' },
+   { os: 'windows', name: 'Windows x64', path: 'desktop/gd033504/windows-x64-setup.exe' },
+   { os: 'windows', name: 'Windows arm64', path: 'desktop/gd033504/windows-arm64-setup.exe' },
+   { os: 'linux', name: 'Linux x64', path: 'desktop/gd033504/discord-phoenix-linux-x64.AppImage' },
+   {
+      os: 'linux',
+      name: 'Linux arm64',
+      path: 'desktop/gd033504/discord-phoenix-linux-arm64.AppImage',
+   },
    { os: 'macos', name: 'macOS arm64', path: 'desktop/gd033504/macos-arm64.zip' },
    { os: 'macos', name: 'macOS Intel', path: 'desktop/gd033504/macos-x64.zip' },
 ] as const;

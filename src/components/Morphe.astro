@@ -1,0 +1,51 @@
+---
+const REPO = 'https://github.com/sunbird-tools/morphe-patches';
+---
+
+<section class="group">
+   <div class="group-head">
+      <h2>Or patch with your own key</h2>
+   </div>
+   <div class="box morphe">
+      <p class="note">
+         <b>Morphe.</b>{' '}Patch Discord in the Morphe app and sign it with your own key, so the
+         in-app updater keeps working. The browser patcher above signs with Sunbird's shared key.
+      </p>
+      <ol class="morphe-steps">
+         <li>
+            Install <a href="https://morphe.software" rel="noopener">Morphe Manager</a> on your
+            phone.
+         </li>
+         <li>
+            Add <code>sunbird-tools/morphe-patches</code> as a patch source.
+         </li>
+         <li>Pick Discord, apply the Sunbird patch, then let Morphe sign and install it.</li>
+      </ol>
+      <a class="button" href={REPO} rel="noopener">Patch source on GitHub</a>
+   </div>
+</section>
+
+<style>
+.morphe {
+   padding: 16px;
+}
+
+.morphe-steps {
+   margin: 14px 0;
+   padding-left: 20px;
+   display: flex;
+   flex-direction: column;
+   gap: 8px;
+   font-size: 14px;
+   color: var(--text);
+}
+
+.morphe-steps code {
+   font: var(--mono);
+   font-size: 13px;
+   padding: 1px 5px;
+   background: var(--bg);
+   border: 1px solid var(--border);
+   border-radius: calc(var(--radius) - 2px);
+}
+</style>
