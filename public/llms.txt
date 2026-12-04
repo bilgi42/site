@@ -1,0 +1,214 @@
+# Sunbird
+
+> Client modification and plugin platform for Discord Phoenix (Discord's native Rust client),
+> running on Android, iOS, Windows, Linux, and macOS. Custom plugins are single-file JavaScript
+> bundles running in sandboxed QuickJS with a typed, permission-scoped `phoenix` global; most
+> bundled plugins in the repository are Rust compiled to WebAssembly (`sunbird-sdk`).
+
+Not affiliated with Discord. Phoenix is an unreleased alpha: its bugs and missing features are not
+Sunbird bugs and should not be reported to Discord.
+
+Fetch `phoenix.d.ts` before writing plugin code. If this guide and `phoenix.d.ts` disagree,
+`phoenix.d.ts` is authoritative.
+
+## Links
+
+- [Site and installers](https://sunbird.tools/): browser patcher for mobile and installers/mirrors for desktop
+- [Plugin API (`phoenix.d.ts`)](https://raw.githubusercontent.com/sunbird-tools/sunbird/main/crates/runtime/phoenix.d.ts): full TypeScript declarations for the `phoenix` global
+- [Source repository](https://github.com/sunbird-tools/sunbird): loaders, runtime, bundled plugins, and `AGENTS.md`
+- [Example TypeScript plugin](https://github.com/sunbird-tools/sunbird/tree/main/plugins/show-me-your-name): `show-me-your-name`
+- [Issues](https://github.com/sunbird-tools/sunbird/issues)
+- [Discord](https://discord.gg/HuJbSbZctZ)
+
+## Install
+
+Use https://sunbird.tools/ for current versions, build numbers, and SHA-256 checksums instead of
+quoting them from memory.
+
+- **Android (9+, arm64 or armv7):** Pick a version, install mode (`Replace Discord` = `com.discord`;
+  `Alongside Discord` = `com.discord.phoenix` by default), architecture, screen density, language,
+  and plugins, then press **Patch Discord** (APK is built in the browser). For `Replace Discord`,
+  uninstall Play Store Discord first (different signing key). Update later by patching a newer build
+  and installing over the old one to stay signed in. No root or Xposed needed; an optional Frida
+  gadget can be embedded for debugging.
+- **iOS (arm64):** Let the site fetch the mirrored decrypted IPA or select your own decrypted IPA,
+  pick plugins, press **Patch IPA**, then sideload with AltStore or Sideloadly. Open Discord, switch
+  to the new native client, and relaunch.
+- **Desktop (Windows 10+ x64/arm64, Linux x64/arm64, macOS arm64/Intel):** Install Discord Phoenix
+  first (the site links mirrored builds with SHA-256s). Discord's own files are never modified, so
+  Discord updates do not undo Sunbird, and the launcher updates itself on every start.
+  - **Windows:** Download and run the Sunbird launcher for your CPU. It installs to
+    `%LOCALAPPDATA%\Sunbird` and adds Start Menu and Desktop shortcuts (SmartScreen may warn).
+    Uninstall: `%LOCALAPPDATA%\Sunbird\sunbird.exe --uninstall`.
+  - **Linux:**
+    ```sh
+    curl -fsSL https://assets.sunbird.tools/plugins/sunbird-linux.sh | sh
+    ```
+    Finds `discord-phoenix` on `PATH` or `discord-desktop*.AppImage` in `~/Applications` or
+    `~/Downloads`. Custom AppImage: end with `sh -s -- /path/to/AppImage`. Uninstall: end with
+    `sh -s -- --uninstall`.
+  - **macOS:**
+    ```sh
+    curl -fsSL https://assets.sunbird.tools/plugins/sunbird-macos.sh | sh
+    ```
+    Keep Discord Phoenix in `/Applications`. Adds a `Sunbird` app to `~/Applications` that runs a
+    signed copy of Discord Phoenix without changing the original. Custom path: end with
+    `sh -s -- "/path/to/Discord Phoenix.app"`. Uninstall: end with `sh -s -- --uninstall`.
+
+Manage plugins in Discord under **Settings > Sunbird** (toggle, settings, install from `.js` file or
+HTTPS URL, edit code, JS console). Desktop DevTools: `Ctrl+Shift+I` (`Cmd+Shift+I` on macOS).
+
+### Crashes and bug reports
+
+- The runtime hooks Discord internals, so an unseen Discord build can crash or break features. Turn
+  plugins off first.
+- On Windows and Linux, launch **Sunbird (access gate only)** (Start Menu / app menu) to bypass the
+  access gate without loading plugins until Sunbird catches up.
+- Bug reports should include the platform, the Sunbird version from Settings, the plugin involved,
+  steps to reproduce, and logs scrubbed of tokens and private messages.
+
+## Writing plugins
+
+Install a single `.js` file from **Settings > Sunbird** (local file or HTTPS link, including GitHub
+or a gist) or under **Custom plugins** on the site before patching on Android/iOS. Bundle TypeScript
+to JS first. The plugin name comes from the filename, or the parent folder for `index.js`.
+
+### Header
+
+Metadata lives in leading `// @` comments read without executing the plugin:
+
+- `// @description`, `// @version`, `// @author`, `// @permissions` (space-separated, like `gateway http`)
+- `// @platform android,linux-x86_64` (optional): restricts where the plugin can run (`mobile`,
+  `desktop`, `android`, `ios`, `windows`, `linux`, `macos`, or `<os>-<arch>` such as `linux-x86`,
+  `linux-arm64`, `android-armv7`; `aarch64` aliases `arm64`). Omit to run everywhere.
+- `// @enabled false` (optional): installs disabled.
+- `// @min-sunbird 2026.11.27` (optional): minimum Sunbird version required.
+
+### Permissions
+
+Declare only what is needed. Settings, storage, logging, slash commands, and high-level UI need no
+permission. Anything else is omitted from `phoenix` or throws until declared. Updates that request
+new permissions are rejected until the user removes and reinstalls the plugin.
+
+- `gateway`: `phoenix.gateway` hook points, `phoenix.on`/`hook`/`dispatch`/`enqueue`, `phoenix.stores`.
+- `discord`: `phoenix.discord` API requests (using the user's session), `me`, `authorize`, `command`,
+  and `onRequest`/`onResponse` interceptors.
+- `http`: `phoenix.fetch`, non-Discord-CDN images, and off-Discord `phoenix.ui.openUrl`.
+- `messages`: `phoenix.messages` (local messages, `onSend`, `onEmojiPick`, `onStickerPick`).
+- `hooks`: `phoenix.bridge`, raw view-tree `phoenix.ui` methods, and `phoenix.gateway.onSend`
+  (includes all permissions above).
+
+### API overview
+
+- `phoenix.on(sig, fn)` / `phoenix.hook(sig, { before, after })`: observe or mutate/replace/drop
+  (`return false`) gateway events (`ready`, `messageCreate`, `messageUpdate`, `messageDelete`,
+  `messageDeleteBulk`, `guildCreate`, `guildEmojisUpdate`, `userUpdate`, etc.). Any event can be
+  missing on a given Discord build, so guard `phoenix.gateway.<name>` before hooking.
+- `phoenix.settings.define(schema)`: `switch`, `text`, `secret` (masked and redacted from logs),
+  `select`, `multiselect`, `number`, `button`. Read properties at use time; they return live values.
+- `phoenix.storage`: per-plugin JSON storage (`get`, `set`, `delete`, `keys`).
+- `phoenix.log`: `debug`/`info`/`warn`/`error` to Settings Console.
+- `phoenix.commands.register({ name, description?, execute(args, ctx) })`: slash command; return a
+  string or `{ content }` to send, or nothing / a Promise to send nothing.
+- `phoenix.ui`: header/composer/account/server-list buttons, message accessories and actions,
+  member/channel/message-header decorations, server tooltips, user panels, profile sections and
+  tabs, pages, dialogs/sheets, notifications, `copy`, `toast`, `openUrl`, `hide`, shortcuts.
+- `phoenix.messages`: `addLocal`/`updateLocal`/`deleteLocal`, `onSend`, `onEmojiPick`, `onStickerPick`.
+- `phoenix.discord`: `get`/`post`/`put`/`patch`/`delete`/`request` (paths like `/users/@me`),
+  `me()`, `authorize()`, `command()` (desktop), `onRequest`/`onResponse`.
+- `phoenix.fetch(url, init)`: HTTP to external hosts.
+- `phoenix.stores.sql(query, ...args)`: read-only SQL over Phoenix's local cache (max 10,000 rows).
+- `phoenix.platform`: `"android" | "ios" | "windows" | "linux" | "macos"`.
+- `phoenix.themes?`, `phoenix.spotify?`, `phoenix.fonts?`: optional desktop namespaces.
+- `phoenix.sleep(ms)` (max 1 hour) and `phoenix.onUnload(cleanup)`.
+
+### Examples
+
+Complete plugin (local-only change, nothing sent to Discord):
+
+```js
+// @description Adds a word count below long messages
+// @version 1.0.0
+// @author you
+// @permissions gateway
+
+const settings = phoenix.settings.define({
+  minWords: {
+    type: "number",
+    title: "Minimum words",
+    description: "Only mark messages with at least this many words",
+    default: 80,
+  },
+  includeBots: { type: "switch", title: "Include bots", default: false },
+});
+
+if (phoenix.gateway.messageCreate) {
+  phoenix.hook(phoenix.gateway.messageCreate, {
+    before(message) {
+      if (!settings.includeBots && message.author.bot) return;
+      const words = message.content.trim().split(/\s+/).filter(Boolean).length;
+      if (words < Math.max(1, Math.round(settings.minWords))) return;
+      message.content += `\n-# ${words} words`;
+    },
+  });
+}
+```
+
+Message action (no permission):
+
+```js
+phoenix.ui.addMessageAction({
+  label: "Copy text",
+  onPress(ctx) {
+    phoenix.ui.copy(ctx.message?.content ?? "");
+    phoenix.ui.toast("Copied");
+  },
+});
+```
+
+Slash command (no permission):
+
+```js
+phoenix.commands.register({
+  name: "shrug",
+  description: "Appends a shrug",
+  execute: (args) => `${args} ¯\\_(ツ)_/¯`.trim(),
+});
+```
+
+Drop typing indicators (`// @permissions discord`):
+
+```js
+phoenix.discord.onRequest({ method: "POST", pathSuffix: "/typing" }, () => false);
+```
+
+External HTTP (`// @permissions http`):
+
+```js
+phoenix
+  .fetch("https://api.example.com/thing")
+  .then((res) => {
+    if (res.ok) phoenix.log.info(res.json());
+  })
+  .catch((err) => phoenix.log.error(err));
+```
+
+### Runtime constraints
+
+- QuickJS is not a browser or Node: no DOM, `window`, `setTimeout`/`setInterval`,
+  `URLSearchParams`, `require`, or runtime ES `import`. Bundle dependencies into one file and use
+  `phoenix.sleep` to wait.
+- `phoenix.fetch` and `phoenix.discord.*` responses have synchronous `.json()` and `.text()`: write
+  `res.json()`, not `await res.json()`.
+- Members marked `?` in `phoenix.d.ts` are optional or platform-specific; check before calling.
+- Discord IDs are strings. Returning a replacement gateway payload re-serializes through JSON, so
+  integers above `2^53` lose precision.
+- Hooks and settings clean up automatically on disable, reload, or uninstall. Undo anything else
+  (such as background loops) in `phoenix.onUnload` or via the returned `Remover`.
+
+### Bundled plugins in `sunbird-tools/sunbird`
+
+Bundled plugins live in `plugins/`. TypeScript plugins consist of `plugins/<name>/manifest.ts`
+(`Phoenix.Manifest`) and `plugins/<name>/src/index.ts`, bundled with
+`node web/tools/bundle-plugins.ts --out <dir> <name>`. Most bundled plugins are Rust/Wasm using
+`sunbird-sdk`. Read `AGENTS.md` in that repository before modifying Sunbird itself.
