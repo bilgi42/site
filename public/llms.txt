@@ -34,10 +34,10 @@ quoting them from memory.
 - **iOS (arm64):** Let the site fetch the mirrored decrypted IPA or select your own decrypted IPA,
   pick plugins, press **Patch IPA**, then sideload with AltStore or Sideloadly. Open Discord, switch
   to the new native client, and relaunch.
-- **Desktop (Windows 10+ x64/arm64, Linux x64/arm64, macOS arm64/Intel):** Install Discord Phoenix
-  first (the site links mirrored builds with SHA-256s; on Linux one command installs both). Discord's own files are never modified, so
-  Discord updates do not undo Sunbird, and the launcher updates itself on every start.
-  - **Windows:** Download and run the Sunbird launcher for your CPU. It installs to
+- **Desktop (Windows 10+ x64/arm64, Linux x64/arm64, macOS arm64/Intel):** The Sunbird launcher
+  checks for updates on each start. Discord updates preserve the Sunbird installation.
+  - **Windows:** Install Discord Phoenix from the linked mirror and check the download's SHA-256.
+    Then download and run the Sunbird launcher for your CPU. It installs to
     `%LOCALAPPDATA%\Sunbird` and adds Start Menu and Desktop shortcuts (SmartScreen may warn).
     Uninstall: `%LOCALAPPDATA%\Sunbird\sunbird.exe --uninstall`.
   - **Linux:**
@@ -50,11 +50,12 @@ quoting them from memory.
     uninstall: end with `sh -s -- --uninstall`.
   - **macOS:**
     ```sh
-    curl -fsSL https://assets.sunbird.tools/plugins/sunbird-macos.sh | sh
+    curl -fsSL https://assets.sunbird.tools/plugins/install-discord.sh | sh
     ```
-    Keep Discord Phoenix in `/Applications`. Adds a `Sunbird` app to `~/Applications` that runs a
-    signed copy of Discord Phoenix without changing the original. Custom path: end with
-    `sh -s -- "/path/to/Discord Phoenix.app"`. Uninstall: end with `sh -s -- --uninstall`.
+    Quit Discord Phoenix and Sunbird, then run the command in Terminal with `brotli` or `node`
+    installed. Choose the recommended build and leave “Install Sunbird for it” selected. The installer
+    puts Discord Phoenix in `~/Applications/Discord Phoenix` and configures Sunbird to use that copy.
+    Open Sunbird from the path printed by the installer.
 
 Manage plugins in Discord under **Settings > Sunbird** (toggle, settings, install from `.js` file or
 HTTPS URL, edit code, JS console). Desktop DevTools: `Ctrl+Shift+I` (`Cmd+Shift+I` on macOS).

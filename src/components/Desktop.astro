@@ -1,5 +1,5 @@
 ---
-import { DESKTOP, MIRROR, MIRRORED } from '../lib/discord';
+import { MIRROR, MIRRORED, WINDOWS_BUILDS } from '../lib/discord';
 
 interface Props {
    os: 'windows' | 'linux' | 'macos';
@@ -10,9 +10,7 @@ const ASSETS = 'https://assets.sunbird.tools/plugins';
 // Google Safe Browsing flagged this site for serving the unsigned Windows
 // launchers, so GitHub's releases serve them until they are signed.
 const RELEASES = 'https://github.com/sunbird-tools/sunbird/releases/latest/download';
-const LINUX_CMD = `curl -fsSL ${ASSETS}/install-discord.sh | sh`;
-const MACOS_CMD = `curl -fsSL ${ASSETS}/sunbird-macos.sh | sh`;
-const builds = DESKTOP.filter((build) => build.os === os);
+const INSTALL_CMD = `curl -fsSL ${ASSETS}/install-discord.sh | sh`;
 const mirrorHost = new URL(MIRROR).host;
 ---
 
@@ -22,7 +20,7 @@ const mirrorHost = new URL(MIRROR).host;
    </div>
    <div class="box desktop">
       <p class="note">
-         {os === 'linux' ? (
+         {os !== 'windows' ? (
             <b>One command installs Discord Phoenix and Sunbird.</b>
          ) : (
             <b>Install Discord Phoenix first.</b>
@@ -36,7 +34,7 @@ const mirrorHost = new URL(MIRROR).host;
          {os !== 'macos' && ' If Discord crashes or misbehaves with Sunbird, use access gate only below.'}
       </p>
 
-      {builds.length > 0 && (
+      {os === 'windows' && (
          <div class="os">
             <h3>Discord Phoenix</h3>
             <p class="note">
@@ -44,7 +42,7 @@ const mirrorHost = new URL(MIRROR).host;
                SHA-256 of what you download with the one listed here.
             </p>
             <ul class="builds">
-               {builds.map((build) => (
+               {WINDOWS_BUILDS.map((build) => (
                      <li>
                         <a class="button dl" href={`${MIRROR}/${build.path}`}>
                            Download {build.name}
@@ -79,40 +77,32 @@ const mirrorHost = new URL(MIRROR).host;
          </div>
       )}
 
-      {os === 'linux' && (
+      {os !== 'windows' && (
          <div class="os">
             <h3>Discord Phoenix and Sunbird</h3>
             <div class="cmd-row">
-               <pre>{LINUX_CMD}</pre>
-               <button type="button" class="copy-btn" data-copy={LINUX_CMD}>Copy</button>
+               <pre>{INSTALL_CMD}</pre>
+               <button type="button" class="copy-btn" data-copy={INSTALL_CMD}>Copy</button>
             </div>
-            <p class="note">
-               Pick a build with the arrow keys: the first is the one Sunbird supports. It checks
-               the download&apos;s SHA-256, installs Discord into{' '}
-               <code>~/.local/opt/discord-phoenix</code>{' '}and adds a Sunbird entry to your app
-               menu. Unpacking needs <code>brotli</code>{' '}or <code>node</code>. Run it again to
-               switch builds, or end the command with <code>sh -s -- --update</code>{' '}to update
-               to the supported build. To uninstall, end it with{' '}
-               <code>sh -s -- --uninstall</code>.
-            </p>
-         </div>
-      )}
-
-      {os === 'macos' && (
-         <div class="os">
-            <h3>Sunbird</h3>
-            <div class="cmd-row">
-               <pre>{MACOS_CMD}</pre>
-               <button type="button" class="copy-btn" data-copy={MACOS_CMD}>Copy</button>
-            </div>
-            <p class="note">
-               Keep Discord Phoenix in <code>Applications</code>. Run this in Terminal: it
-               adds a Sunbird app to <code>~/Applications</code>. Open Sunbird instead of Discord.
-               It runs a signed copy of Discord Phoenix and never changes the original. For an app
-               somewhere else, end the command with{' '}
-               <code>sh -s -- "/path/to/Discord Phoenix.app"</code>. To uninstall, end it with{' '}
-               <code>sh -s -- --uninstall</code>.
-            </p>
+            {os === 'linux' ? (
+               <p class="note">
+                  Pick a build with the arrow keys: the first is the one Sunbird supports. It checks
+                  the download&apos;s SHA-256, installs Discord into{' '}
+                  <code>~/.local/opt/discord-phoenix</code>{' '}and adds a Sunbird entry to your app
+                  menu. Unpacking needs <code>brotli</code>{' '}or <code>node</code>. Run it again to
+                  switch builds, or end the command with <code>sh -s -- --update</code>{' '}to update
+                  to the supported build. To uninstall, end it with{' '}
+                  <code>sh -s -- --uninstall</code>.
+               </p>
+            ) : (
+               <p class="note">
+                  Quit Discord Phoenix and Sunbird, then run the command in Terminal with{' '}
+                  <code>brotli</code> or <code>node</code> installed. Choose the recommended build
+                  and leave “Install Sunbird for it” selected. The installer puts Discord Phoenix in{' '}
+                  <code>~/Applications/Discord Phoenix</code> and configures Sunbird to use that copy.
+                  Open Sunbird from the path printed by the installer.
+               </p>
+            )}
          </div>
       )}
 

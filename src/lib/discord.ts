@@ -97,10 +97,6 @@ export const MIRRORED: Readonly<Record<string, string>> = {
       '509ccd11e8096ea8b8f9016c424e36f8b47e2614b4a7e9eb11f186af00b9a42e',
    'ios/discord-358.0-125070.ipa':
       '3dc2d33a680757bc30d83033e97cc63b828155b755d892bf9a209b7e441a2cf8',
-   'desktop/gd033504/macos-arm64.zip':
-      '0636d39d28746941e7a8f92e931888370d81e48a426f02cb155fe2bcba79ffee',
-   'desktop/gd033504/macos-x64.zip':
-      'fb9a8a9e15865905d78ae88c422158e76a853c5fd6a48366af86dca95fcbf936',
    'desktop/gd033504/windows-x64-setup.exe':
       '99ad256dff7a22e513b7c015e840338e3dae870741c6db2848259089462528f8',
    'desktop/gd033504/windows-arm64-setup.exe':
@@ -110,11 +106,9 @@ export const MIRRORED: Readonly<Record<string, string>> = {
 /** The decrypted IPA the iOS patcher was checked against. */
 export const IOS_IPA = { version: '358.0', path: 'ios/discord-358.0-125070.ipa' } as const;
 
-export const DESKTOP = [
-   { os: 'windows', name: 'Windows x64', path: 'desktop/gd033504/windows-x64-setup.exe' },
-   { os: 'windows', name: 'Windows arm64', path: 'desktop/gd033504/windows-arm64-setup.exe' },
-   { os: 'macos', name: 'macOS arm64', path: 'desktop/gd033504/macos-arm64.zip' },
-   { os: 'macos', name: 'macOS Intel', path: 'desktop/gd033504/macos-x64.zip' },
+export const WINDOWS_BUILDS = [
+   { name: 'Windows x64', path: 'desktop/gd033504/windows-x64-setup.exe' },
+   { name: 'Windows arm64', path: 'desktop/gd033504/windows-arm64-setup.exe' },
 ] as const;
 
 export const PACKAGE = 'com.discord';
