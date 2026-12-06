@@ -10,7 +10,7 @@ const ASSETS = 'https://assets.sunbird.tools/plugins';
 // Google Safe Browsing flagged this site for serving the unsigned Windows
 // launchers, so GitHub's releases serve them until they are signed.
 const RELEASES = 'https://github.com/sunbird-tools/sunbird/releases/latest/download';
-const LINUX_CMD = `curl -fsSL ${ASSETS}/sunbird-linux.sh | sh`;
+const LINUX_CMD = `curl -fsSL ${ASSETS}/install-discord.sh | sh`;
 const MACOS_CMD = `curl -fsSL ${ASSETS}/sunbird-macos.sh | sh`;
 const builds = DESKTOP.filter((build) => build.os === os);
 const mirrorHost = new URL(MIRROR).host;
@@ -22,9 +22,13 @@ const mirrorHost = new URL(MIRROR).host;
    </div>
    <div class="box desktop">
       <p class="note">
-         <b>Install Discord Phoenix first.</b>{' '}Sunbird starts it with the runtime loaded and
-         updates itself on every launch. Discord's own files are never changed, so Discord updates
-         don't undo it.
+         {os === 'linux' ? (
+            <b>One command installs Discord Phoenix and Sunbird.</b>
+         ) : (
+            <b>Install Discord Phoenix first.</b>
+         )}{' '}
+         Sunbird starts it with the runtime loaded and updates itself on every launch. Discord's
+         own files are never changed, so Discord updates don't undo it.
       </p>
       <p class="warn status-note" role="note">
          <b>The plugin runtime is experimental.</b>{' '}It hooks into Discord's internals, so a
@@ -77,17 +81,19 @@ const mirrorHost = new URL(MIRROR).host;
 
       {os === 'linux' && (
          <div class="os">
-            <h3>Sunbird</h3>
+            <h3>Discord Phoenix and Sunbird</h3>
             <div class="cmd-row">
                <pre>{LINUX_CMD}</pre>
                <button type="button" class="copy-btn" data-copy={LINUX_CMD}>Copy</button>
             </div>
             <p class="note">
-               It finds <code>discord-phoenix</code> on your <code>PATH</code> or a{' '}
-               <code>discord-desktop*.AppImage</code>{' '}in <code>~/Applications</code> or{' '}
-               <code>~/Downloads</code>. To use another AppImage, end the command with{' '}
-               <code>sh -s -- /path/to/AppImage</code>. It adds a Sunbird entry to your app menu. To
-               uninstall, end it with <code>sh -s -- --uninstall</code>.
+               Pick a build with the arrow keys: the first is the one Sunbird supports. It checks
+               the download&apos;s SHA-256, installs Discord into{' '}
+               <code>~/.local/opt/discord-phoenix</code>{' '}and adds a Sunbird entry to your app
+               menu. Unpacking needs <code>brotli</code>{' '}or <code>node</code>. Run it again to
+               switch builds, or end the command with <code>sh -s -- --update</code>{' '}to update
+               to the supported build. To uninstall, end it with{' '}
+               <code>sh -s -- --uninstall</code>.
             </p>
          </div>
       )}

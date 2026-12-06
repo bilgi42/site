@@ -101,10 +101,6 @@ export const MIRRORED: Readonly<Record<string, string>> = {
       '0636d39d28746941e7a8f92e931888370d81e48a426f02cb155fe2bcba79ffee',
    'desktop/gd033504/macos-x64.zip':
       'fb9a8a9e15865905d78ae88c422158e76a853c5fd6a48366af86dca95fcbf936',
-   'desktop/gd033504/discord-phoenix-linux-x64.AppImage':
-      '340a8c0c2cb2914dbae7f2f2448ae5851bc569dac61bee999da9358e11bf7724',
-   'desktop/gd033504/discord-phoenix-linux-arm64.AppImage':
-      'fe7e3d0b7ff849b092bcc65237c736cf421796aa61cea661df5037c7caf90de1',
    'desktop/gd033504/windows-x64-setup.exe':
       '99ad256dff7a22e513b7c015e840338e3dae870741c6db2848259089462528f8',
    'desktop/gd033504/windows-arm64-setup.exe':
@@ -117,12 +113,6 @@ export const IOS_IPA = { version: '358.0', path: 'ios/discord-358.0-125070.ipa' 
 export const DESKTOP = [
    { os: 'windows', name: 'Windows x64', path: 'desktop/gd033504/windows-x64-setup.exe' },
    { os: 'windows', name: 'Windows arm64', path: 'desktop/gd033504/windows-arm64-setup.exe' },
-   { os: 'linux', name: 'Linux x64', path: 'desktop/gd033504/discord-phoenix-linux-x64.AppImage' },
-   {
-      os: 'linux',
-      name: 'Linux arm64',
-      path: 'desktop/gd033504/discord-phoenix-linux-arm64.AppImage',
-   },
    { os: 'macos', name: 'macOS arm64', path: 'desktop/gd033504/macos-arm64.zip' },
    { os: 'macos', name: 'macOS Intel', path: 'desktop/gd033504/macos-x64.zip' },
 ] as const;

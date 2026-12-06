@@ -35,18 +35,19 @@ quoting them from memory.
   pick plugins, press **Patch IPA**, then sideload with AltStore or Sideloadly. Open Discord, switch
   to the new native client, and relaunch.
 - **Desktop (Windows 10+ x64/arm64, Linux x64/arm64, macOS arm64/Intel):** Install Discord Phoenix
-  first (the site links mirrored builds with SHA-256s). Discord's own files are never modified, so
+  first (the site links mirrored builds with SHA-256s; on Linux one command installs both). Discord's own files are never modified, so
   Discord updates do not undo Sunbird, and the launcher updates itself on every start.
   - **Windows:** Download and run the Sunbird launcher for your CPU. It installs to
     `%LOCALAPPDATA%\Sunbird` and adds Start Menu and Desktop shortcuts (SmartScreen may warn).
     Uninstall: `%LOCALAPPDATA%\Sunbird\sunbird.exe --uninstall`.
   - **Linux:**
     ```sh
-    curl -fsSL https://assets.sunbird.tools/plugins/sunbird-linux.sh | sh
+    curl -fsSL https://assets.sunbird.tools/plugins/install-discord.sh | sh
     ```
-    Finds `discord-phoenix` on `PATH` or `discord-desktop*.AppImage` in `~/Applications` or
-    `~/Downloads`. Custom AppImage: end with `sh -s -- /path/to/AppImage`. Uninstall: end with
-    `sh -s -- --uninstall`.
+    Lists Discord Phoenix builds (the first is the supported one), downloads the chosen one from
+    Discord with a SHA-256 check into `~/.local/opt/discord-phoenix`, and sets Sunbird up for it.
+    Needs `brotli` or `node`. Rerun to switch builds; update: end with `sh -s -- --update`;
+    uninstall: end with `sh -s -- --uninstall`.
   - **macOS:**
     ```sh
     curl -fsSL https://assets.sunbird.tools/plugins/sunbird-macos.sh | sh
