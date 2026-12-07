@@ -6,7 +6,7 @@ const LANGUAGES_SHOWN = 5;
 
 const contributors = (await getCollection('contributors'))
    .map(({ data }) => ({ ...data, changed: data.additions + data.deletions }))
-   .sort((left, right) => right.changed - left.changed || right.commits - left.commits);
+   .sort((left, right) => right.commits - left.commits || right.changed - left.changed);
 const repository = await getEntry('repository', 'sunbird');
 if (!repository) throw new Error('the repository loader stored no entry');
 
