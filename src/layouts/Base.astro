@@ -42,6 +42,9 @@ const { title, description } = Astro.props;
       </script>
       <title>{title}</title>
       <meta name="description" content={description}>
+      <meta property="og:site_name" content="Sunbird">
+      <meta property="og:title" content={title}>
+      <meta property="og:description" content={description}>
    </head>
    <body>
       <main>

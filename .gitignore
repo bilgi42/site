@@ -24,6 +24,8 @@
 !scripts/*.nu
 !public/
 !public/llms.txt
+!public/.well-known/
+!public/.well-known/security.txt
 !src/
 !src/*.ts
 !src/components/

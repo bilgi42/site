@@ -1,0 +1,87 @@
+---
+import Topbar from '../components/Topbar.astro';
+import Base from '../layouts/Base.astro';
+---
+
+<Base title="Privacy, Sunbird" description="What sunbird.tools fetches and stores.">
+   <Topbar />
+
+   <article class="doc">
+      <h1>Privacy</h1>
+
+      <p>
+         Sunbird has no accounts, no cookies, and no analytics. The site never asks for your Discord
+         login or token.
+      </p>
+
+      <h2>Patching</h2>
+      <p>
+         Patching runs in your browser. Files you select and the patched files it builds stay on
+         your device, and nothing is uploaded.
+      </p>
+
+      <h2>What the site fetches</h2>
+      <ul>
+         <li>
+            The loader, plugins and version info come from sunbird.tools and assets.sunbird.tools.
+         </li>
+         <li>
+            Android builds come from tracker.vendetta.rocks through a CORS proxy on Cloudflare
+            Workers, and the list of approved builds from update.sunbird.tools.
+         </li>
+         <li>
+            Pinned Discord builds come from dl.redeem.saarland, a third-party mirror, and are
+            checked against a known SHA-256.
+         </li>
+      </ul>
+      <p>
+         These hosts see your IP address and the files you request, like any web server. The site is
+         hosted on GitHub Pages.
+      </p>
+
+      <h2>Stored in your browser</h2>
+      <p>Your light or dark theme choice, in local storage.</p>
+
+      <h2>Source</h2>
+      <p>
+         The site and the mod are open source at
+         <a href="https://github.com/sunbird-tools/site">sunbird-tools/site</a>
+         and
+         <a href="https://github.com/sunbird-tools/sunbird">sunbird-tools/sunbird</a>. Report
+         security issues through
+         <a href="https://github.com/sunbird-tools/sunbird/security/advisories/new">GitHub</a>.
+      </p>
+   </article>
+</Base>
+
+<style>
+.doc {
+   max-width: 64ch;
+   padding: 56px 0 40px;
+   font-size: 14.5px;
+   color: var(--muted);
+
+   & h1 {
+      color: var(--text);
+   }
+
+   & h2 {
+      margin-top: 28px;
+      font-size: 15px;
+      color: var(--text);
+   }
+
+   & p,
+   & ul {
+      margin-top: 10px;
+   }
+
+   & ul {
+      padding-left: 18px;
+   }
+
+   & li {
+      padding: 2px 0;
+   }
+}
+</style>

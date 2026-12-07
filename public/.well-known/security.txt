@@ -1,0 +1,5 @@
+Contact: https://github.com/sunbird-tools/sunbird/security/advisories/new
+Contact: mailto:security@sunbird.tools
+Expires: 2027-12-01T00:00:00Z
+Preferred-Languages: en
+Canonical: https://sunbird.tools/.well-known/security.txt
