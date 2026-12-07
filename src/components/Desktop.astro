@@ -7,9 +7,9 @@ interface Props {
 
 const { os } = Astro.props;
 const ASSETS = 'https://assets.sunbird.tools/plugins';
-// Google Safe Browsing flagged this site for serving the unsigned Windows
-// launchers, so GitHub's releases serve them until they are signed.
-const RELEASES = 'https://github.com/sunbird-tools/sunbird/releases/latest/download';
+// Google Safe Browsing flags pages that link straight to unsigned executables, so the Windows
+// downloads are a release page and copyable URLs until the launcher is signed.
+const RELEASES = 'https://github.com/sunbird-tools/sunbird/releases/latest';
 const INSTALL_CMD = `curl -fsSL ${ASSETS}/install-discord.sh | sh`;
 const mirrorHost = new URL(MIRROR).host;
 ---
@@ -39,14 +39,19 @@ const mirrorHost = new URL(MIRROR).host;
             <h3>Discord Phoenix</h3>
             <p class="note">
                From {mirrorHost}, a third-party mirror Sunbird does not run. Compare the
-               SHA-256 of what you download with the one listed here.
+               SHA-256 of what you download with the one listed here. Copy gives the full address
+               to paste into your browser.
             </p>
             <ul class="builds">
                {WINDOWS_BUILDS.map((build) => (
                      <li>
-                        <a class="button dl" href={`${MIRROR}/${build.path}`}>
-                           Download {build.name}
-                        </a>
+                        <b>{build.name}</b>
+                        <div class="cmd-row">
+                           <pre>{build.path}</pre>
+                           <button type="button" class="copy-btn" data-host={MIRROR} data-path={build.path}>
+                              Copy
+                           </button>
+                        </div>
                         <code>{MIRRORED[build.path]}</code>
                      </li>
                   ))}
@@ -57,20 +62,10 @@ const mirrorHost = new URL(MIRROR).host;
       {os === 'windows' && (
          <div class="os">
             <h3>Sunbird</h3>
-            <a
-               class="button dl"
-               href={`${RELEASES}/sunbird-windows-x86_64.exe`}
-            >
-               Download for Windows x64
-            </a>{' '}
-            <a
-               class="button dl"
-               href={`${RELEASES}/sunbird-windows-aarch64.exe`}
-            >
-               Download for Windows arm64
-            </a>
+            <a class="button dl" href={RELEASES}>Open the latest release on GitHub</a>
             <p class="note">
-               Run it once. It installs to <code>%LOCALAPPDATA%\Sunbird</code> and adds a Sunbird
+               Download <code>sunbird-windows-x86_64.exe</code>, or{' '}
+               <code>sunbird-windows-aarch64.exe</code>{' '}on Arm, and run it once. It installs to <code>%LOCALAPPDATA%\Sunbird</code> and adds a Sunbird
                shortcut to the Start Menu and Desktop. Uninstall with{' '}
                <code>sunbird.exe --uninstall</code>{' '}in that folder.
             </p>
@@ -216,9 +211,10 @@ pre {
 </style>
 
 <script>
-for (const button of document.querySelectorAll<HTMLButtonElement>('[data-copy]')) {
+for (const button of document.querySelectorAll<HTMLButtonElement>('.copy-btn')) {
    button.onclick = async () => {
-      const text = button.dataset.copy;
+      const { copy, host, path } = button.dataset;
+      const text = copy ?? (host && path ? `${host}/${path}` : undefined);
       if (!text) return;
       try {
          await navigator.clipboard.writeText(text);
