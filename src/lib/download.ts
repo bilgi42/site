@@ -69,10 +69,11 @@ export async function sha256(bytes: Uint8Array<ArrayBuffer>): Promise<string> {
 }
 
 /** Splits the mirror carries come from it, checked against their pinned SHA-256. The rest come through the tracker proxy. */
-function fetchSplit(code: number, split: string): Promise<Response> {
+function fetchSplit(code: number, split: string, signal?: AbortSignal): Promise<Response> {
    const path = `android/${code}/${split}.apk`;
    return fetch(
       path in MIRRORED ? `${MIRROR}/${path}` : `${PROXY}/tracker/download/${code}/${split}`,
+      { signal: signal ?? null },
    );
 }
 
@@ -89,9 +90,13 @@ async function readSplit(code: number, split: string, response: Response, step: 
    return bytes;
 }
 
-export async function download(code: number, split: string): Promise<Uint8Array<ArrayBuffer>> {
+export async function download(
+   code: number,
+   split: string,
+   signal?: AbortSignal,
+): Promise<Uint8Array<ArrayBuffer>> {
    const step = new Step(`Download ${split}`);
-   const response = await fetchSplit(code, split);
+   const response = await fetchSplit(code, split, signal);
 
    if (!response.ok) {
       step.fail(`HTTP ${response.status}`);
@@ -101,23 +106,31 @@ export async function download(code: number, split: string): Promise<Uint8Array<
    return readSplit(code, split, response, step);
 }
 
-export async function tryDownload(code: number, split: string): Promise<Uint8Array | null> {
+export async function tryDownload(
+   code: number,
+   split: string,
+   signal?: AbortSignal,
+): Promise<Uint8Array | null> {
    const step = new Step(`Download ${split}`);
-   const response = await fetchSplit(code, split);
+   const response = await fetchSplit(code, split, signal);
    if (response.ok) return readSplit(code, split, response, step);
    step.done('not available');
    return null;
 }
 
 /** The tracker mirrors only some densities per build (356207 has hdpi and xxhdpi), and Android scales any of them. */
-export async function downloadDensity(code: number, wanted: Density): Promise<Uint8Array> {
+export async function downloadDensity(
+   code: number,
+   wanted: Density,
+   signal?: AbortSignal,
+): Promise<Uint8Array> {
    const nearest = [...DENSITIES].sort(
       (left, right) =>
          Math.abs(left.dpi - wanted.dpi) - Math.abs(right.dpi - wanted.dpi) || right.dpi - left.dpi,
    );
 
    for (const density of nearest) {
-      const bytes = await tryDownload(code, `config.${density.name}`);
+      const bytes = await tryDownload(code, `config.${density.name}`, signal);
       if (bytes) return bytes;
    }
 

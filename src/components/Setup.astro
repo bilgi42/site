@@ -66,6 +66,16 @@ const languageOptions = LANGUAGES.map((code) => ({
             >
          </div>
       </div>
+      <label class="unlock-row" id="unlock-row" hidden>
+         <input type="checkbox" class="switch" id="unlock" checked>
+         <span>
+            <span class="row-title">Unlock Phoenix</span>
+            <span class="row-desc">
+               Patches Discord's access check so the Phoenix client always starts. Turn off for
+               Discord as it ships, merged into one APK without plugins.
+            </span>
+         </span>
+      </label>
       <div class="field pkg-field" id="pkg-row" hidden>
          <label for="pkg">Package name</label>
          <input
@@ -98,6 +108,38 @@ const languageOptions = LANGUAGES.map((code) => ({
    min-width: 0;
 }
 
+.unlock-row:not([hidden]) {
+   display: flex;
+}
+
+.unlock-row {
+   align-items: center;
+   gap: 16px;
+   margin-top: 12px;
+   padding-top: 12px;
+   border-top: 1px solid var(--border);
+   cursor: pointer;
+
+   & input {
+      order: 1;
+      margin-left: auto;
+   }
+}
+
+.row-title {
+   display: block;
+   font-size: 14px;
+   font-weight: 600;
+   color: var(--text);
+}
+
+.row-desc {
+   display: block;
+   margin-top: 2px;
+   font-size: 13px;
+   color: var(--muted);
+}
+
 .pkg-field {
    margin-top: 12px;
    padding-top: 12px;
@@ -126,6 +168,7 @@ label {
 import { DENSITIES, LANGUAGES, SIDE_LABEL, TRACKER, VERIFIED } from '../lib/discord';
 import { byId } from '../lib/dom';
 import { checkPackage } from '../lib/inputs';
+import { Build } from '../pkg/patcher_web.js';
 
 const screen = Math.round((window.devicePixelRatio || 1) * 160);
 const density = DENSITIES.find(({ dpi }) => dpi >= screen) ?? DENSITIES.at(-1);
@@ -141,6 +184,16 @@ mode.onchange = () => {
    checkPackage();
 };
 byId('pkg', HTMLInputElement).oninput = checkPackage;
+
+// Stock Discord takes no plugins, so the plugin section hides on Android. The switch shows once
+// the deployed patcher can leave the gate alone.
+byId('unlock-row', HTMLElement).hidden = !('keepStock' in Build.prototype);
+const unlock = byId('unlock', HTMLInputElement);
+const syncUnlock = () => {
+   document.documentElement.toggleAttribute('data-stock', !unlock.checked);
+};
+unlock.onchange = syncUnlock;
+syncUnlock();
 
 interface TrackerIndex {
    latest?: { alpha?: number };

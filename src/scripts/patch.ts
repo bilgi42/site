@@ -12,6 +12,7 @@ import {
    checkPackage,
    chosenLabel,
    chosenPackage,
+   isStock,
    readFrida,
    readPlugins,
    readSplits,
@@ -60,8 +61,10 @@ function patch(request: PatchRequest): Promise<Blob> {
 }
 
 async function patchAndOffer(code: number, abi: Abi, apks: Uint8Array[]) {
-   const plugins = await readPlugins();
-   const frida = await readFrida();
+   // Stock Discord takes neither, whatever the plugin section still holds.
+   const stock = isStock();
+   const plugins = stock ? null : await readPlugins();
+   const frida = stock ? null : await readFrida();
    const step = new Step('Patch and sign');
    step.progress(0.5, 'working…');
 
@@ -81,6 +84,7 @@ async function patchAndOffer(code: number, abi: Abi, apks: Uint8Array[]) {
       libraries,
       plugins,
       frida,
+      stock,
       packageName,
       label: chosenLabel(side),
    });
@@ -92,7 +96,7 @@ async function patchAndOffer(code: number, abi: Abi, apks: Uint8Array[]) {
    if (apkUrl) URL.revokeObjectURL(apkUrl);
    apkUrl = URL.createObjectURL(apk);
    link.href = apkUrl;
-   link.download = `discord-${code}-sunbird${side ? '-side' : ''}.apk`;
+   link.download = `discord-${code}-${stock ? 'stock' : 'sunbird'}${side ? '-side' : ''}.apk`;
    byId('result', HTMLElement).hidden = false;
    link.scrollIntoView({ behavior: 'smooth' });
 }
@@ -162,11 +166,26 @@ go.onclick = async () => {
    resetProgress('android');
    if (!PROXY) return showManual(splits);
 
+   // The splits download side by side, and the first failure stops the rest.
+   const downloads = new AbortController();
+   const { signal } = downloads;
+   const settle = <T>(promise: Promise<T>) =>
+      promise.catch((error: unknown) => {
+         downloads.abort();
+         throw error;
+      });
+
    try {
-      const base = await download(splits.code, 'base');
-      const abi = await download(splits.code, splits.abi.split);
-      const density = await downloadDensity(splits.code, splits.density);
-      const language = splits.language ? await tryDownload(splits.code, splits.language) : null;
+      const [base, abi, density, language] = await Promise.all([
+         settle(download(splits.code, 'base', signal)),
+         settle(download(splits.code, splits.abi.split, signal)),
+         settle(downloadDensity(splits.code, splits.density, signal)),
+         settle(
+            splits.language
+               ? tryDownload(splits.code, splits.language, signal)
+               : Promise.resolve(null),
+         ),
+      ]);
       await patchAndOffer(splits.code, splits.abi, [
          base,
          abi,

@@ -17,6 +17,15 @@ scope.onmessage = async ({ data: request }) => {
    try {
       for (const apk of request.apks) build.addApk(apk);
 
+      if (request.stock) {
+         // Patchers deployed before sunbird's keepStock can't leave the gate alone.
+         const keepStock = (build as { keepStock?: () => void }).keepStock;
+         if (!keepStock) {
+            throw new Error("this site's patcher can't build stock Discord yet");
+         }
+         keepStock.call(build);
+      }
+
       if (request.plugins) {
          for (const { name, bytes } of request.libraries) build.addLibrary(name, bytes);
          for (const { name, source } of request.plugins) {

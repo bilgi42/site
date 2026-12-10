@@ -28,12 +28,13 @@ export interface IpaRequest {
 
 export type IpaReply = { kind: 'ipa'; ipa: Blob } | { kind: 'error'; message: string };
 
-/** `plugins` is null with the runtime off, which leaves only the access patches. */
+/** `plugins` is null with the runtime off, which leaves only the access patches. `stock` leaves those out too, for Discord as it ships. */
 export interface PatchRequest {
    apks: Uint8Array[];
    libraries: Library[];
    plugins: PluginSource[] | null;
    frida: Frida | null;
+   stock: boolean;
    packageName: string;
    label: string | null;
 }

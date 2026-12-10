@@ -57,6 +57,9 @@ const readFiles = (input: HTMLInputElement) =>
       })),
    );
 
+/** Whether Discord stays as it ships, only merged and signed. */
+export const isStock = () => !byId('unlock', HTMLInputElement).checked;
+
 /** Null with the runtime off. */
 export async function readPlugins(): Promise<PluginSource[] | null> {
    if (!byId('runtime', HTMLInputElement).checked) return null;

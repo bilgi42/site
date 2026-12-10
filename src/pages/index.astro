@@ -40,7 +40,7 @@ import Base from '../layouts/Base.astro';
          <Ios />
       </div>
 
-      <div data-tabs="android ios">
+      <div class="plugin-stage" data-tabs="android ios">
          <Plugins />
       </div>
 
@@ -126,6 +126,10 @@ import Base from '../layouts/Base.astro';
 
 .alpha-warn {
    margin-top: 20px;
+}
+
+:global(:root[data-stock]:not([data-platform="ios"])) .plugin-stage {
+   display: none;
 }
 
 :global(:root:not([data-platform])) [data-tabs]:not([data-tabs~="android"]),
@@ -330,6 +334,7 @@ const version = byId('ver', HTMLSelectElement);
 const mode = byId('mode', HTMLSelectElement);
 const pkg = byId('pkg', HTMLInputElement);
 const runtime = byId('runtime', HTMLInputElement);
+const unlock = byId('unlock', HTMLInputElement);
 const fridaOn = byId('frida-on', HTMLInputElement);
 const customFiles = byId('jsp-files', HTMLInputElement);
 const customCode = byId('jsp-code', HTMLTextAreaElement);
@@ -353,7 +358,8 @@ const update = () => {
    const total = bundled + custom;
    const pluginLabel = `${total} plugin${total === 1 ? '' : 's'}`;
    const base = runtime.checked ? pluginLabel : 'unlock only';
-   const extras = fridaOn.checked ? `${base} + Frida` : base;
+   const unlocked = fridaOn.checked ? `${base} + Frida` : base;
+   const extras = unlock.checked ? unlocked : 'stock Discord';
    const target = mode.value === 'replace' ? PACKAGE : pkg.value.trim() || 'com.discord.phoenix';
 
    summary.replaceChildren(
