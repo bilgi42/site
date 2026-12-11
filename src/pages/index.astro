@@ -1,6 +1,7 @@
 ---
 import Contributors from '../components/Contributors.astro';
 import Desktop from '../components/Desktop.astro';
+import Faq from '../components/Faq.astro';
 import Ios from '../components/Ios.astro';
 import Manual from '../components/Manual.astro';
 import Morphe from '../components/Morphe.astro';
@@ -26,10 +27,42 @@ const software = {
    offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
    sameAs: ['https://github.com/sunbird-tools/sunbird'],
 };
+
+const questions = [
+   {
+      question: 'What is Sunbird?',
+      answer:
+         "Sunbird is a free, open-source mod for Discord Phoenix, Discord's new native app. It adds plugins and themes on Android, iOS, Windows, macOS and Linux.",
+   },
+   {
+      question: 'Is it free?',
+      answer: 'Yes. Sunbird is free and open source under the EUPL-1.2.',
+   },
+   {
+      question: 'Which platforms does it run on?',
+      answer:
+         'Android 9+ (arm64, armv7), iOS (sideloaded), Windows 10+ (x86-64, arm64), macOS (Apple silicon, Intel) and Linux (x86-64, arm64).',
+   },
+   {
+      question: 'Do I need root or a jailbreak?',
+      answer:
+         "No. Android patching runs in your browser, iOS installs with AltStore or Sideloadly, and on desktop Sunbird never patches Discord's files.",
+   },
+   {
+      question: 'Does Vencord work on Discord Phoenix?',
+      answer:
+         "No. Vencord and BetterDiscord load into Discord's Electron app, which Phoenix replaces. Sunbird is built for Phoenix.",
+   },
+   {
+      question: 'Can I get banned?',
+      answer:
+         "Client mods break Discord's Terms of Service, so a ban is possible with any mod, Sunbird included.",
+   },
+];
 ---
 
 <Base
-   title="Sunbird, an open-source Discord mod for Android, iOS and desktop"
+   title="Sunbird for Discord, plugins for Discord Phoenix on Android, iOS and desktop"
    description="Sunbird adds plugins to Discord's native client on Android, iOS, Windows, macOS and Linux. Patch Discord in your browser, no root needed. Free and open source."
 >
    <script is:inline type="application/ld+json" slot="head" set:html={JSON.stringify(software)} />
@@ -114,11 +147,13 @@ const software = {
    </div>
 
    <Platforms />
+   <Faq title="FAQ" {questions} />
    <Contributors />
 
    <footer class="foot">
       <span>Not affiliated with Discord.</span>
       <span class="links">
+         <a href="/phoenix">Discord Phoenix</a>
          <a href="/privacy">Privacy</a>
          <a href="https://discord.gg/HuJbSbZctZ">Discord</a>
          <a href="https://github.com/sunbird-tools/sunbird">sunbird-tools/sunbird</a>

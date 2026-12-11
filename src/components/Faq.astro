@@ -1,0 +1,44 @@
+---
+import { faqSchema, type Question } from '../lib/faq';
+
+interface Props {
+   title: string;
+   questions: Question[];
+}
+
+const { title, questions } = Astro.props;
+---
+
+<section class="group faq" aria-label={title}>
+   <div class="group-head">
+      <h2>{title}</h2>
+   </div>
+   <dl>
+      {questions.map(({ question, answer }) => (
+            <div>
+               <dt>{question}</dt>
+               <dd>{answer}</dd>
+            </div>
+         ))}
+   </dl>
+   <script is:inline type="application/ld+json" set:html={JSON.stringify(faqSchema(questions))} />
+</section>
+
+<style>
+.faq dl {
+   display: grid;
+   gap: 18px;
+   max-width: 64ch;
+   font-size: 14.5px;
+}
+
+.faq dt {
+   color: var(--text);
+   font-weight: 600;
+}
+
+.faq dd {
+   margin: 4px 0 0;
+   color: var(--muted);
+}
+</style>

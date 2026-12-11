@@ -1,0 +1,52 @@
+---
+import Faq from '../components/Faq.astro';
+import Topbar from '../components/Topbar.astro';
+import Base from '../layouts/Base.astro';
+
+const questions = [
+   {
+      question: 'Can I use Vencord or BetterDiscord on Phoenix?',
+      answer:
+         "No. Vencord, BetterDiscord and Equicord load into Discord's Electron app, and Kettu, Revenge and Aliucord patch the React Native and legacy Android apps. Phoenix replaces all of those, so none of them load. Sunbird hooks Phoenix's native code instead.",
+   },
+   {
+      question: 'Does Phoenix run on Linux?',
+      answer:
+         "Yes. Sunbird's Linux installer downloads Discord's own Linux build of Phoenix from Discord, checks its SHA-256, and sets Sunbird up for it, on x86-64 and arm64: curl -fsSL https://assets.sunbird.tools/plugins/install-discord.sh | sh",
+   },
+   {
+      question: 'How do I add plugins to Phoenix?',
+      answer:
+         'Install Sunbird for your platform from sunbird.tools. Plugins live in Discord under Settings > Sunbird, where you turn them on, change their settings, or install one from a file or link. Sunbird ships about 60, including a message logger, translate, read-all, silent typing and themes.',
+   },
+   {
+      question: 'Is Sunbird safe?',
+      answer:
+         "Sunbird is open source under the EUPL-1.2, and every change is reviewed in public at review.sunbird.tools. Client mods break Discord's Terms of Service, so a ban is possible with any mod.",
+   },
+];
+---
+
+<Base
+   title="Discord Phoenix plugins, themes and Linux support with Sunbird"
+   description="Discord Phoenix is Discord's native app, rebuilt in Rust. Sunbird adds plugins and themes to it on Android, iOS, Windows, macOS and Linux."
+>
+   <Topbar />
+
+   <article class="doc">
+      <h1>Discord Phoenix and Sunbird</h1>
+      <p>
+         Discord Phoenix is Discord's app rebuilt in Rust. It replaces the Electron desktop app and
+         the React Native mobile app, and draws its desktop UI with GPUI. Discord opened it to Nitro
+         subscribers as early access on December 10, 2026, under Settings > Phoenix, and is rolling
+         it out to everyone.
+      </p>
+      <p>
+         Sunbird is a free, open-source mod for Phoenix. It adds plugins, themes and its own
+         settings pages, on Android, iOS, Windows, macOS and Linux.{' '}
+         <a href="/">Install it from sunbird.tools</a>.
+      </p>
+   </article>
+
+   <Faq title="Questions" {questions} />
+</Base>
