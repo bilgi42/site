@@ -12,12 +12,27 @@ import Result from '../components/Result.astro';
 import Setup from '../components/Setup.astro';
 import Topbar from '../components/Topbar.astro';
 import Base from '../layouts/Base.astro';
+
+const software = {
+   '@context': 'https://schema.org',
+   '@type': 'SoftwareApplication',
+   name: 'Sunbird',
+   url: 'https://sunbird.tools/',
+   description: "Plugins for Discord's native client on Android, iOS, Windows, macOS and Linux.",
+   applicationCategory: 'UtilitiesApplication',
+   operatingSystem: 'Android, iOS, Windows, macOS, Linux',
+   image: 'https://sunbird.tools/og.png',
+   license: 'https://github.com/sunbird-tools/sunbird/blob/main/LICENSE',
+   offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+   sameAs: ['https://github.com/sunbird-tools/sunbird'],
+};
 ---
 
 <Base
-   title="Sunbird, an open-source mod for Discord's native clients"
-   description="Sunbird is an open-source mod for Discord's native clients. Patch them in your browser."
+   title="Sunbird, an open-source Discord mod for Android, iOS and desktop"
+   description="Sunbird adds plugins to Discord's native client on Android, iOS, Windows, macOS and Linux. Patch Discord in your browser, no root needed. Free and open source."
 >
+   <script is:inline type="application/ld+json" slot="head" set:html={JSON.stringify(software)} />
    <Topbar />
 
    <header class="head">

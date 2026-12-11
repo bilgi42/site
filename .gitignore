@@ -24,6 +24,10 @@
 !scripts/*.nu
 !public/
 !public/llms.txt
+!public/robots.txt
+!public/sitemap.xml
+!public/favicon.svg
+!public/*.png
 !public/.well-known/
 !public/.well-known/security.txt
 !src/

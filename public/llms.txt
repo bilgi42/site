@@ -16,7 +16,7 @@ Fetch `phoenix.d.ts` before writing plugin code. If this guide and `phoenix.d.ts
 - [Site and installers](https://sunbird.tools/): browser patcher for mobile and installers/mirrors for desktop
 - [Plugin API (`phoenix.d.ts`)](https://raw.githubusercontent.com/sunbird-tools/sunbird/main/crates/runtime/phoenix.d.ts): full TypeScript declarations for the `phoenix` global
 - [Source repository](https://github.com/sunbird-tools/sunbird): loaders, runtime, bundled plugins, and `AGENTS.md`
-- [Example TypeScript plugin](https://github.com/sunbird-tools/sunbird/tree/main/plugins/show-me-your-name): `show-me-your-name`
+- [Example Rust plugin](https://github.com/sunbird-tools/sunbird/tree/main/plugins/show-me-your-name): `show-me-your-name`
 - [Issues](https://github.com/sunbird-tools/sunbird/issues)
 - [Discord](https://discord.gg/HuJbSbZctZ)
 
