@@ -5,7 +5,7 @@
 > bundles running in sandboxed QuickJS with a typed, permission-scoped `phoenix` global; most
 > bundled plugins in the repository are Rust compiled to WebAssembly (`sunbird-sdk`).
 
-Not affiliated with Discord. Phoenix is an unreleased alpha: its bugs and missing features are not
+Not affiliated with Discord. Phoenix is in early access: its bugs and missing features are not
 Sunbird bugs and should not be reported to Discord.
 
 Fetch `phoenix.d.ts` before writing plugin code. If this guide and `phoenix.d.ts` disagree,
